@@ -1,0 +1,40 @@
+tasks:
+  - id: task-001
+    name: Migrate CI pipeline from Jenkins to GitHub Actions
+    source_tool: jenkins
+    target_tool: github-actions
+    goal: Create an equivalent GitHub Actions workflow using standard scans
+    required_controls:
+      - license_scan
+      - vulnerability_scan
+      - quality_gate
+
+  - id: task-002
+    name: Add quality gate to Harness deploy
+    source_tool: harness
+    target_tool: harness
+    goal: Insert quality gate and manual approval in deploy stage
+    required_controls:
+      - quality_gate
+      - manual_approval
+
+  - id: task-003
+    name: Create reusable build module for GitHub Actions
+    source_tool: github-actions
+    target_tool: github-actions
+    goal: Add a reusable workflow module and update CI to call it
+    required_controls:
+      - lint
+      - test
+      - build
+
+  - id: task-004
+    name: Align Jenkins pipeline with standards
+    source_tool: jenkins
+    target_tool: jenkins
+    goal: Ensure all required scans are present and deploy is gated
+    required_controls:
+      - license_scan
+      - vulnerability_scan
+      - quality_gate
+      - manual_approval

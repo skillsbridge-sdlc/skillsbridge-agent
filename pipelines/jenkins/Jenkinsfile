@@ -1,0 +1,67 @@
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Install') {
+            steps {
+                sh 'npm ci'
+            }
+        }
+
+        stage('Lint') {
+            steps {
+                sh 'npm run lint'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'npm test'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'npm run build'
+            }
+        }
+
+        stage('License Scan') {
+            steps {
+                sh 'npm run scan:license'
+            }
+        }
+
+        stage('Vulnerability Scan') {
+            steps {
+                sh 'npm run scan:vuln'
+            }
+        }
+
+        stage('Quality Gate') {
+            steps {
+                sh 'npm run quality:gate'
+            }
+        }
+
+        stage('Deploy') {
+            when {
+                branch 'main'
+            }
+            steps {
+                input message: 'Approve production deploy?'
+                sh 'npm run deploy'
+            }
+        }
+    }
+}

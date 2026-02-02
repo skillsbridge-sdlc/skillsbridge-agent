@@ -1,0 +1,36 @@
+pipeline:
+  name: Deploy
+  identifier: deploy
+  projectIdentifier: sample_project
+  orgIdentifier: sample_org
+  stages:
+    - stage:
+        name: Deploy
+        identifier: deploy
+        type: Deployment
+        spec:
+          execution:
+            steps:
+              - step:
+                  name: Quality Gate
+                  identifier: quality_gate
+                  type: Run
+                  spec:
+                    shell: Bash
+                    command: npm run quality:gate
+              - step:
+                  name: Manual Approval
+                  identifier: approval
+                  type: HarnessApproval
+                  spec:
+                    approvers:
+                      userGroups: []
+                      minimumCount: 1
+                      disallowPipelineExecutor: false
+              - step:
+                  name: Deploy
+                  identifier: deploy
+                  type: Run
+                  spec:
+                    shell: Bash
+                    command: npm run deploy

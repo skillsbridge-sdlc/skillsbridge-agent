@@ -1,0 +1,60 @@
+pipeline:
+  name: CI
+  identifier: ci
+  projectIdentifier: sample_project
+  orgIdentifier: sample_org
+  stages:
+    - stage:
+        name: Build
+        identifier: build
+        type: CI
+        spec:
+          execution:
+            steps:
+              - step:
+                  name: Checkout
+                  identifier: checkout
+                  type: GitClone
+                  spec: {}
+              - step:
+                  name: Install
+                  identifier: install
+                  type: Run
+                  spec:
+                    shell: Bash
+                    command: npm ci
+              - step:
+                  name: Lint
+                  identifier: lint
+                  type: Run
+                  spec:
+                    shell: Bash
+                    command: npm run lint
+              - step:
+                  name: Test
+                  identifier: test
+                  type: Run
+                  spec:
+                    shell: Bash
+                    command: npm test
+              - step:
+                  name: Build
+                  identifier: build
+                  type: Run
+                  spec:
+                    shell: Bash
+                    command: npm run build
+              - step:
+                  name: License Scan
+                  identifier: license_scan
+                  type: Run
+                  spec:
+                    shell: Bash
+                    command: npm run scan:license
+              - step:
+                  name: Vulnerability Scan
+                  identifier: vuln_scan
+                  type: Run
+                  spec:
+                    shell: Bash
+                    command: npm run scan:vuln

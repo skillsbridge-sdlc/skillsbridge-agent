@@ -1,0 +1,7 @@
+step:
+  name: Build Step
+  identifier: build_step
+  type: Run
+  spec:
+    shell: Bash
+    command: npm run build
