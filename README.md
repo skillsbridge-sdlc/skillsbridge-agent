@@ -16,3 +16,7 @@ This repository contains source artifacts (standards, pipelines, modules, polici
 ## Usage
 
 Use these artifacts as inputs for retrieval, translation, and walkthrough generation.
+
+## Getting Started
+
+See [docs/getting-started.md](docs/getting-started.md) for the recommended workflow and checklist.
